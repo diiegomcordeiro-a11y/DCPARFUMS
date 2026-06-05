@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DC Parfums | Clientes, Fotos e Exportação Excel</title>
+  <meta name="description" content="Perfumes contratipos, importados e árabes selecionados por Diego Cordeiro." />
+  <style>
+    :root{
+      --bg:#0d0908;
+      --bg-soft:#17100e;
+      --card:#1d1411;
+      --card-2:#261914;
+      --gold:#d6a65b;
+      --gold-soft:#f3d899;
+      --text:#fff7ed;
+      --muted:#c6b4a8;
+      --line:rgba(243,216,153,.16);
+      --danger:#d66f67;
+      --success:#93bd88;
+      --shadow:0 25px 70px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    a{text-decoration:none;color:inherit}
+    .hidden{display:none!important}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      padding:14px 6vw;
+      background:rgba(13,9,8,.88);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      letter-spacing:2px;
+    }
+
+    .brand-logo{
+      display:grid;
+      place-items:center;
+      width:48px;
+      height:48px;
+      border:1px solid var(--gold);
+      border-radius:50%;
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:18px;
+    }
+
+    .brand strong,.brand small{display:block}
+    .brand small{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:1.4px;
+      text-transform:uppercase;
+    }
+
+    nav a:hover{color:var(--gold-soft)}
+
+    .cart-top{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--gold);
+      border-radius:999px;
+      padding:10px 14px;
+      background:transparent;
+      color:var(--gold-soft);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .cart-top span{
+      display:grid;
+      place-items:center;
+      min-width:20px;
+      height:20px;
+      border-radius:50%;
+      background:var(--gold);
+      color:#25150e;
+      font-size:11px;
+    }
+
+    .hero{
+      min-height:690px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      align-items:center;
+      gap:35px;
+      padding:72px 7vw 92px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 72% 42%,rgba(123,67,41,.26),transparent 30%),
+        linear-gradient(145deg,#0d0908,#1a100e);
+    }
+
+    .eyebrow{
+      margin:0 0 12px;
+      color:var(--gold);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:4px;
+      text-transform:uppercase;
+    }
+
+    h1,h2,h3{
+      margin:0;
+      font-family:Georgia, 'Times New Roman', serif;
+      font-weight:500;
+    }
+
+    h1{
+      max-width:720px;
+      font-size:clamp(62px,7vw,102px);
+      line-height:.94;
+      letter-spacing:-5px;
+    }
+
+    h1 em{
+      color:var(--gold-soft);
+      font-weight:400;
+    }
+
+    .hero p.description{
+      max-width:650px;
+      margin:24px 0 30px;
+      color:var(--muted);
+      font-size:17px;
+      line-height:1.75;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:1px solid transparent;
+      border-radius:999px;
+      padding:14px 22px;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      transition:.25s ease;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+    .btn-gold{
+      background:linear-gradient(120deg,var(--gold),var(--gold-soft));
+      color:#2b190f;
+      box-shadow:0 14px 30px rgba(214,166,91,.18);
+    }
+
+    .btn-outline{
+      border-color:var(--line);
+      background:transparent;
+      color:var(--gold-soft);
+    }
+
+    .stats{
+      display:flex;
+      gap:24px;
+      flex-wrap:wrap;
+      margin-top:42px;
+    }
+
+    .stat{
+      padding-left:14px;
+      border-left:1px solid var(--gold);
+    }
+
+    .stat strong,.stat span{display:block}
+    .stat strong{
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:19px;
+    }
+    .stat span{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .hero-art{
+      position:relative;
+      min-height:520px;
+      display:grid;
+      place-items:center;
+    }
+
+    .orbit{
+      width:430px;
+      height:430px;
+      border:1px solid rgba(214,166,91,.42);
+      border-radius:50%;
+      box-shadow:
+        0 0 0 32px rgba(214,166,91,.04),
+        0 0 0 70px rgba(214,166,91,.025);
+    }
+
+    .perfume-bottle{
+      position:absolute;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      filter:drop-shadow(0 34px 25px rgba(0,0,0,.4));
+    }
+
+    .cap{
+      width:92px;
+      height:84px;
+      border:1px solid var(--gold);
+      border-radius:10px 10px 4px 4px;
+      background:linear-gradient(130deg,#3d281e,#21130f);
+    }
+
+    .neck{
+      width:72px;
+      height:23px;
+      border:1px solid var(--gold);
+      border-top:0;
+      background:#27160f;
+    }
+
+    .bottle{
+      display:grid;
+      place-content:center;
+      width:255px;
+      height:305px;
+      border:1px solid var(--gold);
+      border-radius:20px 20px 32px 32px;
+      text-align:center;
+      background:linear-gradient(150deg,rgba(99,55,35,.98),rgba(25,15,12,.99));
+      box-shadow:inset 0 0 55px rgba(214,166,91,.09);
+    }
+
+    .bottle b{
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:80px;
+      letter-spacing:-10px;
+    }
+
+    .bottle small{
+      color:var(--gold);
+      letter-spacing:8px;
+    }
+
+    .note{
+      position:absolute;
+      color:var(--gold-soft);
+      font-size:10px;
+      letter-spacing:5px;
+    }
+
+    .note-1{top:14%;left:12%}
+    .note-2{right:4%;top:47%}
+    .note-3{left:6%;bottom:12%}
+
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1px;
+      background:var(--line);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+
+    .benefits article{
+      display:flex;
+      gap:13px;
+      padding:25px 6vw;
+      background:#150e0d;
+    }
+
+    .benefits b{
+      color:var(--gold);
+      font-size:22px;
+    }
+
+    .benefits strong,.benefits small{display:block}
+    .benefits strong{
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:19px;
+    }
+
+    .benefits small{
+      margin-top:6px;
+      color:var(--muted);
+      line-height:1.45;
+    }
+
+    .catalog{
+      padding:95px 6vw;
+    }
+
+    .section-heading{
+      display:flex;
+      justify-content:space-between;
+      gap:28px;
+      margin-bottom:28px;
+    }
+
+    .section-heading h2{
+      font-size:clamp(40px,4.5vw,62px);
+    }
+
+    .section-heading>p{
+      max-width:440px;
+      margin:12px 0 0;
+      color:var(--muted);
+      line-height:1.65;
+    }
+
+    .filters{
+      display:grid;
+      grid-template-columns:1fr 190px 180px;
+      gap:10px;
+      margin-bottom:25px;
+    }
+
+    .filters input,.filters select{
+      width:100%;
+      border:1px solid var(--line);
+      outline:none;
+      border-radius:999px;
+      padding:13px 15px;
+      background:#1a1110;
+      color:var(--text);
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:15px;
+    }
+
+    .product{
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:19px;
+      background:linear-gradient(150deg,#201513,#150e0d);
+      transition:.28s ease;
+    }
+
+    .product:hover{
+      transform:translateY(-5px);
+      border-color:rgba(243,216,153,.42);
+      box-shadow:var(--shadow);
+    }
+
+    .product-image{
+      position:relative;
+      height:250px;
+      overflow:hidden;
+      background:#21140f;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.4s ease;
+    }
+
+    .product:hover img{transform:scale(1.05)}
+
+    .badge{
+      position:absolute;
+      top:12px;
+      left:12px;
+      border:1px solid rgba(243,216,153,.25);
+      border-radius:99px;
+      padding:6px 9px;
+      background:rgba(13,9,8,.76);
+      color:var(--gold-soft);
+      font-size:9px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .product-body{padding:16px}
+    .product h3{font-size:24px}
+    .inspired{
+      min-height:17px;
+      margin:5px 0 12px;
+      color:var(--gold);
+      font-size:11px;
+    }
+
+    .meta{
+      display:flex;
+      gap:7px;
+      flex-wrap:wrap;
+      min-height:39px;
+      color:var(--muted);
+      font-size:10px;
+    }
+
+    .meta span{
+      border:1px solid var(--line);
+      border-radius:99px;
+      padding:5px 7px;
+    }
+
+    .product-bottom{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:10px;
+      margin-top:15px;
+    }
+
+    .price{
+      display:block;
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:25px;
+    }
+
+    .stock{
+      display:block;
+      margin-top:4px;
+      color:var(--success);
+      font-size:10px;
+      letter-spacing:.8px;
+      text-transform:uppercase;
+    }
+
+    .stock.low{color:var(--danger)}
+    .add{
+      width:42px;
+      height:42px;
+      border:1px solid var(--gold);
+      border-radius:50%;
+      background:transparent;
+      color:var(--gold-soft);
+      font-size:23px;
+    }
+
+    .add:disabled{
+      opacity:.35;
+      cursor:not-allowed;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:22px;
+      padding:0 6vw 95px;
+    }
+
+    .about article{
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:38px;
+      background:linear-gradient(145deg,#211512,#150e0d);
+    }
+
+    .about h2{font-size:clamp(38px,4vw,60px)}
+    .about p{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .signature{
+      display:block;
+      margin-top:20px;
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:28px;
+      font-style:italic;
+    }
+
+    .quote{
+      display:grid;
+      align-content:center;
+    }
+
+    .quote span{
+      color:var(--gold);
+      font-family:Georgia,serif;
+      font-size:92px;
+      line-height:.5;
+    }
+
+    .quote p{
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:28px;
+      line-height:1.35;
+    }
+
+    footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      padding:27px 6vw;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .admin-link{
+      border:0;
+      background:transparent;
+      color:var(--muted);
+      font-size:11px;
+      text-decoration:underline;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      z-index:49;
+      display:none;
+      background:rgba(0,0,0,.58);
+    }
+
+    .overlay.show{display:block}
+
+    .drawer{
+      position:fixed;
+      top:0;
+      right:0;
+      z-index:50;
+      display:flex;
+      flex-direction:column;
+      width:min(440px,100vw);
+      height:100vh;
+      padding:20px;
+      background:#160e0d;
+      box-shadow:-20px 0 70px rgba(0,0,0,.35);
+      transform:translateX(110%);
+      transition:.3s ease;
+    }
+
+    .drawer.open{transform:translateX(0)}
+
+    .drawer-head,.admin-head,.admin-section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:start;
+      gap:15px;
+    }
+
+    .icon-btn{
+      width:38px;
+      height:38px;
+      border:1px solid var(--line);
+      border-radius:50%;
+      background:transparent;
+      color:var(--gold-soft);
+      font-size:24px;
+    }
+
+    .cart-items{
+      flex:1;
+      overflow:auto;
+      padding:15px 0;
+    }
+
+    .cart-line{
+      display:grid;
+      grid-template-columns:56px 1fr auto;
+      gap:10px;
+      padding:12px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .cart-line img{
+      width:56px;
+      height:65px;
+      border-radius:8px;
+      object-fit:cover;
+    }
+
+    .cart-line h4{
+      margin:3px 0 5px;
+      font-family:Georgia,serif;
+    }
+
+    .cart-line small{color:var(--muted)}
+    .qty{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-top:7px;
+    }
+
+    .qty button{
+      width:23px;
+      height:23px;
+      border:1px solid var(--line);
+      border-radius:50%;
+      background:transparent;
+      color:var(--gold-soft);
+    }
+
+    .remove{
+      border:0;
+      background:transparent;
+      color:var(--danger);
+      font-size:18px;
+    }
+
+    .cart-empty{
+      flex:1;
+      display:grid;
+      place-content:center;
+      text-align:center;
+      color:var(--muted);
+    }
+
+    .cart-empty span{
+      color:var(--gold);
+      font-size:58px;
+    }
+
+    .cart-footer{
+      padding-top:15px;
+      border-top:1px solid var(--line);
+    }
+
+    .total{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:13px;
+      color:var(--muted);
+    }
+
+    .total strong{
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:25px;
+    }
+
+    .cart-footer small{
+      display:block;
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.45;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      z-index:80;
+      display:none;
+      place-items:center;
+      padding:20px;
+      background:rgba(0,0,0,.7);
+    }
+
+    .modal.show{display:grid}
+    .modal-card{
+      position:relative;
+      width:min(540px,100%);
+      max-height:92vh;
+      overflow:auto;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:25px;
+      background:#1a1110;
+      box-shadow:var(--shadow);
+    }
+
+    .modal-card.large{width:min(1050px,100%)}
+    .modal-close{
+      position:absolute;
+      top:14px;
+      right:14px;
+    }
+
+    .modal-card h2{
+      margin-bottom:10px;
+      font-size:36px;
+    }
+
+    .modal-card p{
+      color:var(--muted);
+      line-height:1.55;
+    }
+
+    form{
+      display:grid;
+      gap:13px;
+      margin-top:18px;
+    }
+
+    label{
+      display:grid;
+      gap:7px;
+      color:var(--gold-soft);
+      font-size:11px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    input,select,textarea{
+      width:100%;
+      border:1px solid var(--line);
+      outline:none;
+      border-radius:10px;
+      padding:13px;
+      background:#130c0b;
+      color:var(--text);
+    }
+
+    textarea{resize:vertical}
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .admin-kpis{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin:20px 0;
+    }
+
+    .admin-kpis article{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      background:rgba(255,255,255,.02);
+    }
+
+    .admin-kpis span,.admin-kpis strong{display:block}
+    .admin-kpis span{
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .admin-kpis strong{
+      margin-top:7px;
+      color:var(--gold-soft);
+      font-family:Georgia,serif;
+      font-size:31px;
+    }
+
+    .tabs{
+      display:flex;
+      gap:12px;
+      margin-bottom:16px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .tabs button{
+      border:0;
+      border-bottom:2px solid transparent;
+      padding:11px 2px;
+      background:transparent;
+      color:var(--muted);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .tabs button.active{
+      border-color:var(--gold);
+      color:var(--gold-soft);
+    }
+
+    .admin-tab{display:none}
+    .admin-tab.active{display:block}
+    .admin-list{
+      display:grid;
+      gap:9px;
+      margin-top:12px;
+    }
+
+    .admin-row{
+      display:grid;
+      grid-template-columns:54px 1fr auto;
+      gap:12px;
+      align-items:center;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px;
+    }
+
+    .admin-row img{
+      width:54px;
+      height:60px;
+      border-radius:7px;
+      object-fit:cover;
+    }
+
+    .admin-row h4{
+      margin:0 0 4px;
+      font-family:Georgia,serif;
+      font-size:18px;
+    }
+
+    .admin-row p{
+      margin:2px 0;
+      color:var(--muted);
+      font-size:11px;
+    }
+
+    .actions{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      justify-content:end;
+    }
+
+    .mini{
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:7px 9px;
+      background:transparent;
+      color:var(--gold-soft);
+      font-size:9px;
+      font-weight:700;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+    }
+
+    .mini.success{
+      border-color:rgba(147,189,136,.45);
+      color:var(--success);
+    }
+
+    .mini.danger{
+      border-color:rgba(214,111,103,.45);
+      color:var(--danger);
+    }
+
+    .status{
+      display:inline-block;
+      border-radius:99px;
+      padding:5px 7px;
+      font-size:9px;
+      letter-spacing:.7px;
+      text-transform:uppercase;
+    }
+
+    .status.pending{color:var(--gold-soft);background:rgba(214,166,91,.12)}
+    .status.confirmed{color:var(--success);background:rgba(147,189,136,.12)}
+    .status.cancelled{color:var(--danger);background:rgba(214,111,103,.12)}
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      z-index:100;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:12px 17px;
+      background:#211512;
+      color:var(--gold-soft);
+      font-size:12px;
+      transform:translate(-50%,130px);
+      transition:.3s ease;
+      box-shadow:var(--shadow);
+    }
+
+    .toast.show{transform:translate(-50%,0)}
+
+    .image-preview{
+      display:none;
+      width:100%;
+      max-height:220px;
+      object-fit:contain;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:8px;
+      background:#130c0b;
+    }
+
+    .image-preview.show{display:block}
+
+    .admin-table-wrap{
+      overflow:auto;
+      margin-top:12px;
+      border:1px solid var(--line);
+      border-radius:12px;
+    }
+
+    .admin-table{
+      width:100%;
+      min-width:900px;
+      border-collapse:collapse;
+      background:rgba(255,255,255,.01);
+    }
+
+    .admin-table th,
+    .admin-table td{
+      padding:11px 10px;
+      border-bottom:1px solid var(--line);
+      color:var(--muted);
+      font-size:11px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    .admin-table th{
+      color:var(--gold-soft);
+      font-size:10px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .admin-table td strong{
+      color:var(--text);
+    }
+
+    @media(max-width:1050px){
+      .hero{grid-template-columns:1fr}
+      .hero-art{display:none}
+      .product-grid{grid-template-columns:repeat(3,1fr)}
+    }
+
+    @media(max-width:760px){
+      nav a{display:none}
+      .topbar{padding:12px 4vw}
+      .hero{min-height:auto;padding:70px 5vw}
+      h1{font-size:64px}
+      .hero p.description{font-size:15px}
+      .benefits{grid-template-columns:1fr}
+      .benefits article{padding:18px 5vw}
+      .catalog{padding:70px 5vw}
+      .section-heading{display:block}
+      .filters{grid-template-columns:1fr}
+      .product-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+      .product-image{height:185px}
+      .product-body{padding:12px}
+      .product h3{font-size:19px}
+      .price{font-size:20px}
+      .about{grid-template-columns:1fr;padding:0 5vw 70px}
+      .about article{padding:25px}
+      .quote p{font-size:22px}
+      footer{display:grid;padding:24px 5vw}
+      .admin-kpis{grid-template-columns:1fr}
+      .admin-row{grid-template-columns:45px 1fr}
+      .admin-row img{width:45px;height:52px}
+      .actions{grid-column:1/-1;justify-content:start}
+      .form-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <span class="brand-logo">DC</span>
+      <span>
+        <strong>DC PARFUMS</strong>
+        <small>por Diego Cordeiro</small>
+      </span>
+    </a>
+
+    <nav>
+      <a href="#catalogo">Perfumes</a>
+      <a href="#sobre">A marca</a>
+      <button id="openCart" class="cart-top" type="button">
+        Sacola <span id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div>
+        <p class="eyebrow">Perfumaria selecionada</p>
+        <h1>Fragrâncias que deixam <em>presença</em>.</h1>
+
+        <p class="description">
+          Contratipos importados e perfumes árabes escolhidos para quem busca
+          sofisticação, excelente fixação e uma assinatura marcante.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-gold">Explorar perfumes</a>
+          <button id="heroWhatsapp" class="btn btn-outline" type="button">Falar no WhatsApp</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>Importados</strong><span>Seleção premium</span></div>
+          <div class="stat"><strong>Árabes</strong><span>Notas intensas</span></div>
+          <div class="stat"><strong>Contratipos</strong><span>Ótimo custo-benefício</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="orbit"></div>
+        <div class="perfume-bottle">
+          <span class="cap"></span>
+          <span class="neck"></span>
+          <span class="bottle">
+            <b>DC</b>
+            <small>PARFUMS</small>
+          </span>
+        </div>
+        <span class="note note-1">OUD</span>
+        <span class="note note-2">AMBER</span>
+        <span class="note note-3">MUSK</span>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <article>
+        <b>✦</b>
+        <div>
+          <strong>Curadoria especial</strong>
+          <small>Perfumes selecionados por qualidade, presença e fixação.</small>
+        </div>
+      </article>
+
+      <article>
+        <b>✦</b>
+        <div>
+          <strong>Reserva rápida</strong>
+          <small>Adicione ao carrinho e finalize diretamente pelo WhatsApp.</small>
+        </div>
+      </article>
+
+      <article>
+        <b>✦</b>
+        <div>
+          <strong>Atendimento pessoal</strong>
+          <small>Pagamento via Pix confirmado diretamente com Diego.</small>
+        </div>
+      </article>
+    </section>
+
+    <section id="catalogo" class="catalog">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2>Escolha sua próxima fragrância</h2>
+        </div>
+
+        <p>
+          Use os filtros para encontrar contratipos importados e perfumes árabes
+          disponíveis em estoque.
+        </p>
+      </div>
+
+      <div class="filters">
+        <input id="search" type="search" placeholder="Buscar perfume, inspiração ou família olfativa..." />
+
+        <select id="category">
+          <option value="Todos">Todas as categorias</option>
+          <option value="Contratipo">Contratipos</option>
+          <option value="Árabe">Perfumes árabes</option>
+        </select>
+
+        <select id="gender">
+          <option value="Todos">Todos os públicos</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Feminino">Feminino</option>
+          <option value="Unissex">Unissex</option>
+        </select>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="sobre" class="about">
+      <article>
+        <p class="eyebrow">DC Parfums</p>
+        <h2>Uma marca com identidade.</h2>
+        <p>
+          A DC Parfums nasce com a proposta de oferecer fragrâncias marcantes,
+          elegantes e acessíveis. Cada produto é selecionado para entregar uma
+          experiência diferenciada, seja em um perfume árabe intenso ou em um
+          contratipo inspirado nos grandes clássicos da perfumaria.
+        </p>
+        <span class="signature">Diego Cordeiro</span>
+      </article>
+
+      <article class="quote">
+        <span>“</span>
+        <p>
+          Perfume não é apenas aroma. É a lembrança que permanece quando você sai do ambiente.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#inicio">
+      <span class="brand-logo">DC</span>
+      <span>
+        <strong>DC PARFUMS</strong>
+        <small>por Diego Cordeiro</small>
+      </span>
+    </a>
+
+    <span>Contratipos importados e perfumes árabes selecionados.</span>
+
+    <button id="openAdmin" class="admin-link" type="button">
+      Acesso administrativo
+    </button>
+  </footer>
+
+  <div id="overlay" class="overlay"></div>
+
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Sua seleção</p>
+        <h2>Sacola de perfumes</h2>
+      </div>
+      <button id="closeCart" class="icon-btn" type="button">×</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div id="cartEmpty" class="cart-empty">
+      <span>♢</span>
+      <p>Sua sacola ainda está vazia.</p>
+    </div>
+
+    <div id="cartFooter" class="cart-footer">
+      <div class="total">
+        <span>Total estimado</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+
+      <button id="reserveBtn" class="btn btn-gold" style="width:100%" type="button">
+        Reservar pelo WhatsApp
+      </button>
+
+      <small>
+        A reserva será enviada ao WhatsApp. A baixa no estoque acontece somente
+        depois que você confirmar o pagamento via Pix no painel.
+      </small>
+    </div>
+  </aside>
+
+  <div id="checkoutModal" class="modal">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" data-close="checkoutModal" type="button">×</button>
+
+      <p class="eyebrow">Reserva pelo WhatsApp</p>
+      <h2>Complete seus dados</h2>
+
+      <p>
+        O pedido será registrado e uma mensagem pronta será aberta no WhatsApp.
+      </p>
+
+      <form id="checkoutForm">
+        <label>
+          Seu nome
+          <input id="customerName" required placeholder="Digite seu nome" />
+        </label>
+
+        <label>
+          Seu WhatsApp
+          <input id="customerPhone" required placeholder="(00) 00000-0000" />
+        </label>
+
+        <button class="btn btn-gold" type="submit">
+          Registrar reserva e abrir WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal">
+    <div class="modal-card large">
+      <button class="icon-btn modal-close" data-close="adminModal" type="button">×</button>
+
+      <div id="loginView">
+        <p class="eyebrow">Painel administrativo</p>
+        <h2>Gestão de estoque</h2>
+
+        <p>
+          Entre para cadastrar perfumes, acompanhar reservas e confirmar pagamentos.
+        </p>
+
+        <form id="loginForm">
+          <label>
+            Senha administrativa
+            <input id="adminPassword" type="password" required placeholder="Digite sua senha" />
+          </label>
+
+          <button class="btn btn-gold" type="submit">Entrar no painel</button>
+        </form>
+
+        <p style="font-size:12px">
+          Senha inicial para teste: <strong>dcparfums</strong>
+        </p>
+      </div>
+
+      <div id="panelView" class="hidden">
+        <div class="admin-head">
+          <div>
+            <p class="eyebrow">DC Parfums</p>
+            <h2>Painel administrativo</h2>
+          </div>
+
+          <button id="logoutBtn" class="btn btn-outline" type="button">Sair</button>
+        </div>
+
+        <div class="admin-kpis">
+          <article><span>Produtos cadastrados</span><strong id="kpiProducts">0</strong></article>
+          <article><span>Unidades em estoque</span><strong id="kpiStock">0</strong></article>
+          <article><span>Reservas pendentes</span><strong id="kpiOrders">0</strong></article>
+        </div>
+
+        <div class="tabs">
+          <button class="active" data-tab="productsTab" type="button">Perfumes</button>
+          <button data-tab="ordersTab" type="button">Reservas</button>
+          <button data-tab="customersTab" type="button">Clientes / Vendas</button>
+        </div>
+
+        <section id="productsTab" class="admin-tab active">
+          <div class="admin-section-title">
+            <div>
+              <h3>Estoque de perfumes</h3>
+              <p>Cadastre, edite ou remova os produtos disponíveis.</p>
+            </div>
+
+            <button id="newProductBtn" class="btn btn-gold" type="button">+ Novo perfume</button>
+          </div>
+
+          <div id="adminProducts" class="admin-list"></div>
+        </section>
+
+        <section id="ordersTab" class="admin-tab">
+          <div>
+            <h3>Reservas recebidas</h3>
+            <p>
+              Confirme o Pix para baixar o estoque ou cancele a solicitação.
+            </p>
+          </div>
+
+          <div id="adminOrders" class="admin-list"></div>
+        </section>
+
+        <section id="customersTab" class="admin-tab">
+          <div class="admin-section-title">
+            <div>
+              <h3>Clientes e histórico de vendas</h3>
+              <p>
+                Cadastre compras realizadas para manter um histórico dos clientes.
+              </p>
+            </div>
+
+            <div class="actions">
+              <button id="exportCustomersBtn" class="btn btn-outline" type="button">Exportar para Excel</button>
+              <button id="newCustomerBtn" class="btn btn-gold" type="button">+ Registrar compra</button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Telefone</th>
+                  <th>Data da compra</th>
+                  <th>Perfume</th>
+                  <th>Quantidade</th>
+                  <th>Valor total</th>
+                  <th>Observações</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="customerRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="productModal" class="modal">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" data-close="productModal" type="button">×</button>
+
+      <p class="eyebrow">Cadastro de perfume</p>
+      <h2 id="productFormTitle">Novo perfume</h2>
+
+      <form id="productForm">
+        <input id="productId" type="hidden" />
+
+        <label>
+          Nome do perfume
+          <input id="productName" required placeholder="Ex.: Oud Royal" />
+        </label>
+
+        <label>
+          Marca ou inspiração
+          <input id="productInspired" placeholder="Ex.: Inspirado em Sauvage" />
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Categoria
+            <select id="productCategory">
+              <option>Contratipo</option>
+              <option>Árabe</option>
+            </select>
+          </label>
+
+          <label>
+            Público
+            <select id="productGender">
+              <option>Masculino</option>
+              <option>Feminino</option>
+              <option>Unissex</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Volume
+            <input id="productVolume" placeholder="Ex.: 50 ml" />
+          </label>
+
+          <label>
+            Família olfativa
+            <input id="productFamily" placeholder="Ex.: Amadeirado" />
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Preço
+            <input id="productPrice" type="number" min="0" step="0.01" required />
+          </label>
+
+          <label>
+            Estoque disponível
+            <input id="productStock" type="number" min="0" step="1" required />
+          </label>
+        </div>
+
+        <label>
+          Foto do perfume
+          <input id="productImageFile" type="file" accept="image/*" />
+        </label>
+
+        <img id="productImagePreview" class="image-preview" alt="Prévia da imagem do perfume" />
+        <input id="productImage" type="hidden" />
+
+        <small style="color:var(--muted);line-height:1.5">
+          Envie uma foto do celular ou computador. A imagem será salva no navegador nesta versão inicial.
+        </small>
+
+        <button class="btn btn-gold" type="submit">Salvar perfume</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="customerModal" class="modal">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" data-close="customerModal" type="button">×</button>
+
+      <p class="eyebrow">Histórico de venda</p>
+      <h2 id="customerFormTitle">Registrar compra</h2>
+
+      <form id="customerForm">
+        <input id="customerRecordId" type="hidden" />
+
+        <label>
+          Nome do cliente
+          <input id="recordCustomerName" required placeholder="Ex.: João da Silva" />
+        </label>
+
+        <label>
+          Telefone / WhatsApp
+          <input id="recordCustomerPhone" required placeholder="Ex.: (16) 99999-9999" />
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Data da compra
+            <input id="recordPurchaseDate" type="date" required />
+          </label>
+
+          <label>
+            Quantidade
+            <input id="recordQuantity" type="number" min="1" step="1" required />
+          </label>
+        </div>
+
+        <label>
+          Perfume
+          <input id="recordPerfume" required placeholder="Ex.: Oud Royal" />
+        </label>
+
+        <label>
+          Valor total da compra
+          <input id="recordTotal" type="number" min="0" step="0.01" required />
+        </label>
+
+        <label>
+          Observações
+          <textarea id="recordNotes" rows="3" placeholder="Ex.: Cliente prefere perfumes amadeirados"></textarea>
+        </label>
+
+        <button class="btn btn-gold" type="submit">Salvar registro</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CONFIG = {
+      whatsapp: "5516997568564",
+      adminPassword: "dcparfums"
+    };
+
+    const placeholder = "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85";
+
+    const initialProducts = [
+      {
+        id:"oud-royal",
+        name:"Oud Royal",
+        inspired:"Perfume árabe intenso",
+        category:"Árabe",
+        gender:"Unissex",
+        volume:"100 ml",
+        family:"Amadeirado oriental",
+        price:189.90,
+        stock:8,
+        image:"https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id:"blue-intense",
+        name:"Blue Intense",
+        inspired:"Inspirado em fragrâncias azuis sofisticadas",
+        category:"Contratipo",
+        gender:"Masculino",
+        volume:"50 ml",
+        family:"Aromático amadeirado",
+        price:89.90,
+        stock:12,
+        image:"https://images.unsplash.com/photo-1619994403073-2cec844b8e63?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id:"rose-elixir",
+        name:"Rose Elixir",
+        inspired:"Floral elegante e envolvente",
+        category:"Contratipo",
+        gender:"Feminino",
+        volume:"50 ml",
+        family:"Floral adocicado",
+        price:94.90,
+        stock:5,
+        image:"https://images.unsplash.com/photo-1592914610354-fd354ea45e48?auto=format&fit=crop&w=700&q=85"
+      },
+      {
+        id:"amber-night",
+        name:"Amber Night",
+        inspired:"Perfume árabe premium",
+        category:"Árabe",
+        gender:"Unissex",
+        volume:"100 ml",
+        family:"Âmbar oriental",
+        price:219.90,
+        stock:3,
+        image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=85"
+      }
+    ];
+
+    const state = {
+      products: JSON.parse(localStorage.getItem("dc_products") || "null") || initialProducts,
+      orders: JSON.parse(localStorage.getItem("dc_orders") || "[]"),
+      cart: JSON.parse(localStorage.getItem("dc_cart") || "[]"),
+      customers: JSON.parse(localStorage.getItem("dc_customers") || "[]"),
+      logged: false
+    };
+
+    const $ = id => document.getElementById(id);
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const money = value => Number(value || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+    function save(){
+      localStorage.setItem("dc_products",JSON.stringify(state.products));
+      localStorage.setItem("dc_orders",JSON.stringify(state.orders));
+      localStorage.setItem("dc_cart",JSON.stringify(state.cart));
+      localStorage.setItem("dc_customers",JSON.stringify(state.customers));
+    }
+
+    function toast(text){
+      $("toast").textContent = text;
+      $("toast").classList.add("show");
+      setTimeout(()=>$("toast").classList.remove("show"),2400);
+    }
+
+    function filteredProducts(){
+      const search = $("search").value.toLowerCase().trim();
+      const category = $("category").value;
+      const gender = $("gender").value;
+
+      return state.products.filter(p=>{
+        const text = `${p.name} ${p.inspired} ${p.family} ${p.category}`.toLowerCase();
+        return (!search || text.includes(search)) &&
+               (category==="Todos" || p.category===category) &&
+               (gender==="Todos" || p.gender===gender);
+      });
+    }
+
+    function renderProducts(){
+      $("productGrid").innerHTML = filteredProducts().map(p=>`
+        <article class="product">
+          <div class="product-image">
+            <img src="${p.image || placeholder}" alt="${p.name}" onerror="this.src='${placeholder}'">
+            <span class="badge">${p.category}</span>
+          </div>
+
+          <div class="product-body">
+            <h3>${p.name}</h3>
+            <p class="inspired">${p.inspired || ""}</p>
+
+            <div class="meta">
+              <span>${p.gender}</span>
+              <span>${p.volume}</span>
+              <span>${p.family}</span>
+            </div>
+
+            <div class="product-bottom">
+              <div>
+                <strong class="price">${money(p.price)}</strong>
+                <small class="stock ${Number(p.stock)<=3?"low":""}">
+                  ${Number(p.stock)>0 ? `${p.stock} disponível(is)` : "Esgotado"}
+                </small>
+              </div>
+
+              <button class="add" data-add="${p.id}" ${Number(p.stock)<1?"disabled":""}>+</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("[data-add]").forEach(btn=>{
+        btn.addEventListener("click",()=>addToCart(btn.dataset.add));
+      });
+    }
+
+    function addToCart(id){
+      const product = state.products.find(p=>p.id===id);
+      const item = state.cart.find(i=>i.productId===id);
+      const current = item ? item.qty : 0;
+
+      if(current >= product.stock){
+        toast("Quantidade máxima disponível atingida.");
+        return;
+      }
+
+      if(item) item.qty++;
+      else state.cart.push({productId:id,qty:1});
+
+      save();
+      renderCart();
+      toast("Perfume adicionado à sacola.");
+    }
+
+    function renderCart(){
+      const details = state.cart.map(item=>{
+        const product = state.products.find(p=>p.id===item.productId);
+        return product ? {...item,product} : null;
+      }).filter(Boolean);
+
+      const totalQty = details.reduce((s,i)=>s+i.qty,0);
+      const total = details.reduce((s,i)=>s+(i.qty*i.product.price),0);
+
+      $("cartCount").textContent = totalQty;
+      $("cartTotal").textContent = money(total);
+
+      $("cartItems").innerHTML = details.map(({product,qty})=>`
+        <div class="cart-line">
+          <img src="${product.image || placeholder}" alt="${product.name}">
+          <div>
+            <h4>${product.name}</h4>
+            <small>${money(product.price)} cada</small>
+
+            <div class="qty">
+              <button data-step="-1" data-id="${product.id}">−</button>
+              <span>${qty}</span>
+              <button data-step="1" data-id="${product.id}">+</button>
+            </div>
+          </div>
+
+          <button class="remove" data-remove="${product.id}">×</button>
+        </div>
+      `).join("");
+
+      $("cartEmpty").classList.toggle("hidden",details.length>0);
+      $("cartFooter").classList.toggle("hidden",details.length===0);
+
+      document.querySelectorAll("[data-step]").forEach(btn=>{
+        btn.addEventListener("click",()=>changeQty(btn.dataset.id,Number(btn.dataset.step)));
+      });
+
+      document.querySelectorAll("[data-remove]").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          state.cart = state.cart.filter(i=>i.productId!==btn.dataset.remove);
+          save();
+          renderCart();
+        });
+      });
+    }
+
+    function changeQty(id,step){
+      const item = state.cart.find(i=>i.productId===id);
+      const product = state.products.find(p=>p.id===id);
+
+      item.qty += step;
+
+      if(item.qty<=0){
+        state.cart = state.cart.filter(i=>i.productId!==id);
+      }else if(item.qty>product.stock){
+        item.qty = product.stock;
+      }
+
+      save();
+      renderCart();
+    }
+
+    function openDrawer(){
+      $("cartDrawer").classList.add("open");
+      $("overlay").classList.add("show");
+    }
+
+    function closeDrawer(){
+      $("cartDrawer").classList.remove("open");
+      $("overlay").classList.remove("show");
+    }
+
+    function openModal(id){
+      $(id).classList.add("show");
+    }
+
+    function closeModal(id){
+      $(id).classList.remove("show");
+    }
+
+    function openWhatsapp(message){
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`,"_blank");
+    }
+
+    function createReservation(name,phone){
+      const items = state.cart.map(item=>{
+        const p = state.products.find(x=>x.id===item.productId);
+        return {productId:p.id,name:p.name,qty:item.qty,price:p.price};
+      });
+
+      const order = {
+        id:uid(),
+        name,
+        phone,
+        items,
+        total:items.reduce((s,i)=>s+(i.qty*i.price),0),
+        status:"pending",
+        createdAt:new Date().toISOString()
+      };
+
+      state.orders.unshift(order);
+      state.cart=[];
+      save();
+      renderAll();
+      return order;
+    }
+
+    function messageFor(order){
+      return [
+        "Olá, Diego! Quero reservar estes perfumes da DC Parfums:",
+        "",
+        ...order.items.map(i=>`• ${i.qty}x ${i.name} — ${money(i.qty*i.price)}`),
+        "",
+        `Total estimado: ${money(order.total)}`,
+        `Reserva: ${order.id}`,
+        `Cliente: ${order.name}`,
+        `WhatsApp: ${order.phone}`,
+        "",
+        "Pode me enviar a chave Pix para realizar o pagamento?"
+      ].join("\n");
+    }
+
+    function renderAdmin(){
+      $("kpiProducts").textContent = state.products.length;
+      $("kpiStock").textContent = state.products.reduce((s,p)=>s+Number(p.stock),0);
+      $("kpiOrders").textContent = state.orders.filter(o=>o.status==="pending").length;
+
+      $("adminProducts").innerHTML = state.products.map(p=>`
+        <div class="admin-row">
+          <img src="${p.image || placeholder}" alt="${p.name}">
+          <div>
+            <h4>${p.name}</h4>
+            <p>${p.category} · ${p.volume} · ${money(p.price)}</p>
+            <p>Estoque: <strong>${p.stock}</strong></p>
+          </div>
+
+          <div class="actions">
+            <button class="mini" data-edit="${p.id}">Editar</button>
+            <button class="mini danger" data-delete="${p.id}">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+
+      $("adminOrders").innerHTML = state.orders.map(o=>`
+        <div class="admin-row" style="grid-template-columns:1fr auto">
+          <div>
+            <h4>
+              ${o.name}
+              <span class="status ${o.status}">
+                ${o.status==="pending"?"Aguardando Pix":o.status==="confirmed"?"Pago / baixado":"Cancelado"}
+              </span>
+            </h4>
+            <p>${new Date(o.createdAt).toLocaleString("pt-BR")} · ${o.phone} · ${money(o.total)}</p>
+            <p>${o.items.map(i=>`${i.qty}x ${i.name}`).join(" | ")}</p>
+          </div>
+
+          <div class="actions">
+            ${o.status==="pending" ? `
+              <button class="mini success" data-confirm="${o.id}">Pix confirmado</button>
+              <button class="mini danger" data-cancel="${o.id}">Cancelar</button>
+            ` : ""}
+          </div>
+        </div>
+      `).join("") || "<p>Nenhuma reserva recebida.</p>";
+
+      document.querySelectorAll("[data-edit]").forEach(btn=>{
+        btn.addEventListener("click",()=>openProductForm(btn.dataset.edit));
+      });
+
+      document.querySelectorAll("[data-delete]").forEach(btn=>{
+        btn.addEventListener("click",()=>deleteProduct(btn.dataset.delete));
+      });
+
+      document.querySelectorAll("[data-confirm]").forEach(btn=>{
+        btn.addEventListener("click",()=>confirmOrder(btn.dataset.confirm));
+      });
+
+      document.querySelectorAll("[data-cancel]").forEach(btn=>{
+        btn.addEventListener("click",()=>cancelOrder(btn.dataset.cancel));
+      });
+
+      renderCustomers();
+    }
+
+    function renderCustomers(){
+      $("customerRows").innerHTML = state.customers.map(record=>`
+        <tr>
+          <td><strong>${record.name}</strong></td>
+          <td>${record.phone}</td>
+          <td>${new Date(record.purchaseDate + "T12:00:00").toLocaleDateString("pt-BR")}</td>
+          <td>${record.perfume}</td>
+          <td>${record.quantity}</td>
+          <td>${money(record.total)}</td>
+          <td>${record.notes || ""}</td>
+          <td>
+            <div class="actions">
+              <button class="mini" data-edit-customer="${record.id}" type="button">Editar</button>
+              <button class="mini danger" data-delete-customer="${record.id}" type="button">Excluir</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") || `
+        <tr>
+          <td colspan="8">Nenhuma compra cadastrada.</td>
+        </tr>
+      `;
+
+      document.querySelectorAll("[data-edit-customer]").forEach(btn=>{
+        btn.addEventListener("click",()=>openCustomerForm(btn.dataset.editCustomer));
+      });
+
+      document.querySelectorAll("[data-delete-customer]").forEach(btn=>{
+        btn.addEventListener("click",()=>deleteCustomer(btn.dataset.deleteCustomer));
+      });
+    }
+
+    function openCustomerForm(id=""){
+      const record = state.customers.find(item=>item.id===id) || {};
+
+      $("customerFormTitle").textContent = id ? "Editar registro" : "Registrar compra";
+      $("customerRecordId").value = id;
+      $("recordCustomerName").value = record.name || "";
+      $("recordCustomerPhone").value = record.phone || "";
+      $("recordPurchaseDate").value = record.purchaseDate || new Date().toISOString().slice(0,10);
+      $("recordPerfume").value = record.perfume || "";
+      $("recordQuantity").value = record.quantity || 1;
+      $("recordTotal").value = record.total ?? "";
+      $("recordNotes").value = record.notes || "";
+
+      openModal("customerModal");
+    }
+
+    function deleteCustomer(id){
+      if(!confirm("Excluir este registro do histórico?")) return;
+
+      state.customers = state.customers.filter(item=>item.id!==id);
+      save();
+      renderCustomers();
+      toast("Registro excluído.");
+    }
+
+    function openProductForm(id=""){
+      const p = state.products.find(x=>x.id===id) || {};
+
+      $("productFormTitle").textContent = id ? "Editar perfume" : "Novo perfume";
+      $("productId").value = id;
+      $("productName").value = p.name || "";
+      $("productInspired").value = p.inspired || "";
+      $("productCategory").value = p.category || "Contratipo";
+      $("productGender").value = p.gender || "Masculino";
+      $("productVolume").value = p.volume || "";
+      $("productFamily").value = p.family || "";
+      $("productPrice").value = p.price ?? "";
+      $("productStock").value = p.stock ?? "";
+      $("productImage").value = p.image || "";
+      $("productImageFile").value = "";
+      $("productImagePreview").src = p.image || "";
+      $("productImagePreview").classList.toggle("show", Boolean(p.image));
+
+      openModal("productModal");
+    }
+
+    function deleteProduct(id){
+      if(!confirm("Excluir este perfume do catálogo?")) return;
+
+      state.products = state.products.filter(p=>p.id!==id);
+      save();
+      renderAll();
+      toast("Perfume excluído.");
+    }
+
+    function confirmOrder(id){
+      const order = state.orders.find(o=>o.id===id);
+
+      if(!confirm("Confirmar o Pix e baixar o estoque?")) return;
+
+      for(const item of order.items){
+        const p = state.products.find(x=>x.id===item.productId);
+
+        if(!p || Number(p.stock)<item.qty){
+          toast(`Estoque insuficiente para ${item.name}.`);
+          return;
+        }
+      }
+
+      order.items.forEach(item=>{
+        const p = state.products.find(x=>x.id===item.productId);
+        p.stock -= item.qty;
+      });
+
+      order.status="confirmed";
+      order.confirmedAt=new Date().toISOString();
+
+      save();
+      renderAll();
+      toast("Pagamento confirmado e estoque atualizado.");
+    }
+
+    function cancelOrder(id){
+      if(!confirm("Cancelar esta reserva?")) return;
+
+      const order = state.orders.find(o=>o.id===id);
+      order.status="cancelled";
+
+      save();
+      renderAdmin();
+      toast("Reserva cancelada.");
+    }
+
+    function exportCustomersToExcel(){
+      if(!state.customers.length){
+        toast("Nenhum cliente ou compra cadastrada para exportar.");
+        return;
+      }
+
+      const headers = [
+        "Cliente",
+        "Telefone",
+        "Data da compra",
+        "Perfume",
+        "Quantidade",
+        "Valor total",
+        "Observações"
+      ];
+
+      const rows = state.customers.map(record=>[
+        record.name || "",
+        record.phone || "",
+        record.purchaseDate ? new Date(record.purchaseDate + "T12:00:00").toLocaleDateString("pt-BR") : "",
+        record.perfume || "",
+        record.quantity || 0,
+        Number(record.total || 0).toFixed(2).replace(".",","),
+        record.notes || ""
+      ]);
+
+      const escapeCSV = value => {
+        const text = String(value ?? "").replace(/"/g,'""');
+        return `"${text}"`;
+      };
+
+      const csv = [
+        headers.map(escapeCSV).join(";"),
+        ...rows.map(row=>row.map(escapeCSV).join(";"))
+      ].join("\r\n");
+
+      const blob = new Blob(["\uFEFF" + csv], {
+        type:"text/csv;charset=utf-8;"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const date = new Date().toISOString().slice(0,10);
+
+      link.href = url;
+      link.download = `dc_parfums_clientes_compras_${date}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      toast("Arquivo exportado. Abra normalmente no Excel.");
+    }
+
+    function renderAll(){
+      renderProducts();
+      renderCart();
+      renderAdmin();
+    }
+
+    $("openCart").addEventListener("click",openDrawer);
+    $("closeCart").addEventListener("click",closeDrawer);
+    $("overlay").addEventListener("click",closeDrawer);
+
+    $("heroWhatsapp").addEventListener("click",()=>{
+      openWhatsapp("Olá, Diego! Gostaria de saber mais sobre os perfumes da DC Parfums.");
+    });
+
+    $("reserveBtn").addEventListener("click",()=>{
+      closeDrawer();
+      openModal("checkoutModal");
+    });
+
+    $("checkoutForm").addEventListener("submit",e=>{
+      e.preventDefault();
+
+      if(!state.cart.length){
+        toast("Sua sacola está vazia.");
+        return;
+      }
+
+      const order = createReservation(
+        $("customerName").value.trim(),
+        $("customerPhone").value.trim()
+      );
+
+      closeModal("checkoutModal");
+      $("checkoutForm").reset();
+
+      openWhatsapp(messageFor(order));
+    });
+
+    $("openAdmin").addEventListener("click",()=>{
+      openModal("adminModal");
+    });
+
+    $("loginForm").addEventListener("submit",e=>{
+      e.preventDefault();
+
+      if($("adminPassword").value!==CONFIG.adminPassword){
+        toast("Senha incorreta.");
+        return;
+      }
+
+      state.logged=true;
+      $("loginView").classList.add("hidden");
+      $("panelView").classList.remove("hidden");
+      renderAdmin();
+    });
+
+    $("logoutBtn").addEventListener("click",()=>{
+      state.logged=false;
+      $("panelView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+      $("adminPassword").value="";
+    });
+
+    $("newProductBtn").addEventListener("click",()=>openProductForm());
+
+    $("productImageFile").addEventListener("change",event=>{
+      const file = event.target.files[0];
+
+      if(!file) return;
+
+      if(!file.type.startsWith("image/")){
+        toast("Selecione um arquivo de imagem.");
+        event.target.value="";
+        return;
+      }
+
+      if(file.size > 2 * 1024 * 1024){
+        toast("A imagem deve ter no máximo 2 MB.");
+        event.target.value="";
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        $("productImage").value = reader.result;
+        $("productImagePreview").src = reader.result;
+        $("productImagePreview").classList.add("show");
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    $("productForm").addEventListener("submit",e=>{
+      e.preventDefault();
+
+      const id = $("productId").value;
+
+      const product = {
+        id:id || uid(),
+        name:$("productName").value.trim(),
+        inspired:$("productInspired").value.trim(),
+        category:$("productCategory").value,
+        gender:$("productGender").value,
+        volume:$("productVolume").value.trim(),
+        family:$("productFamily").value.trim(),
+        price:Number($("productPrice").value),
+        stock:Number($("productStock").value),
+        image:$("productImage").value.trim()
+      };
+
+      if(id){
+        const index = state.products.findIndex(p=>p.id===id);
+        state.products[index]=product;
+      }else{
+        state.products.push(product);
+      }
+
+      save();
+      renderAll();
+      closeModal("productModal");
+      toast("Perfume salvo com sucesso.");
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn=>{
+      btn.addEventListener("click",()=>closeModal(btn.dataset.close));
+    });
+
+    $("exportCustomersBtn").addEventListener("click",exportCustomersToExcel);
+
+    $("newCustomerBtn").addEventListener("click",()=>openCustomerForm());
+
+    $("customerForm").addEventListener("submit",e=>{
+      e.preventDefault();
+
+      const id = $("customerRecordId").value;
+
+      const record = {
+        id:id || uid(),
+        name:$("recordCustomerName").value.trim(),
+        phone:$("recordCustomerPhone").value.trim(),
+        purchaseDate:$("recordPurchaseDate").value,
+        perfume:$("recordPerfume").value.trim(),
+        quantity:Number($("recordQuantity").value),
+        total:Number($("recordTotal").value),
+        notes:$("recordNotes").value.trim()
+      };
+
+      if(id){
+        const index = state.customers.findIndex(item=>item.id===id);
+        state.customers[index]=record;
+      }else{
+        state.customers.unshift(record);
+      }
+
+      save();
+      renderCustomers();
+      closeModal("customerModal");
+      toast("Compra registrada com sucesso.");
+    });
+
+    document.querySelectorAll(".tabs button").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+        document.querySelectorAll(".admin-tab").forEach(x=>x.classList.remove("active"));
+
+        btn.classList.add("active");
+        $(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    ["search","category","gender"].forEach(id=>{
+      $(id).addEventListener("input",renderProducts);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
